@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOLTIX - Unleash the Energy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-black: #0a0a0a;
+            --secondary-black: #111111;
+            --electric-blue: #00d4ff;
+            --neon-yellow: #eaff00;
+            --neon-blue: #00f0ff;
+            --dark-blue: #0a1628;
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--primary-black);
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0) 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--electric-blue), var(--neon-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            letter-spacing: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--electric-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: var(--primary-black);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(234, 255, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(0, 240, 255, 0.1) 0%, transparent 40%);
+        }
+
+        /* Lightning Effect */
+        .lightning {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.1s;
+        }
+
+        .lightning.active {
+            opacity: 1;
+        }
+
+        .lightning-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Particle Effects */
+        .particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--electric-blue);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .hero-can {
+            position: relative;
+            margin-bottom: 30px;
+            animation: canFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes canFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .can-image {
+            width: 200px;
+            height: 400px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 
+                0 0 60px rgba(0, 212, 255, 0.3),
+                0 0 100px rgba(0, 212, 255, 0.2),
+                inset 0 0 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .can-image::before {
+            content: '⚡';
+            font-size: 80px;
+            background: linear-gradient(135deg, var(--electric-blue), var(--neon-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .can-glow {
+            position: absolute;
+            inset: -20px;
+            background: radial-gradient(ellipse at center, rgba(0, 212, 255, 0.3) 0%, transparent 70%);
+            filter: blur(20px);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        /* Water Droplets Effect */
+        .droplets {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .droplet {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(0, 212, 255, 0.8);
+            border-radius: 50%;
+            animation: droplet 3s ease-in-out infinite;
+        }
+
+        .droplet:nth-child(1) { left: 20%; animation-delay: 0s; }
+        .droplet:nth-child(2) { left: 40%; animation-delay: 0.5s; }
+        .droplet:nth-child(3) { left: 60%; animation-delay: 1s; }
+        .droplet:nth-child(4) { left: 80%; animation-delay: 1.5s; }
+
+        @keyframes droplet {
+            0%, 100% {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            50% {
+                transform: translateY(50px);
+                opacity: 1;
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 120px;
+            font-weight: 900;
+            letter-spacing: 20px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--electric-blue), var(--neon-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 80px rgba(0, 212, 255, 0.8);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(0, 212, 255, 0.8));
+            }
+        }
+
+        .hero-tagline {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            margin-bottom: 50px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 60px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--primary-black);
+            background: linear-gradient(135deg, var(--neon-yellow), var(--electric-blue));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 0 30px rgba(234, 255, 0, 0.5),
+                0 0 60px rgba(0, 212, 255, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--electric-blue), var(--neon-yellow));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cta-button:hover::before {
+            opacity: 1;
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 50px rgba(234, 255, 0, 0.7),
+                0 0 80px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--electric-blue);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--neon-yellow);
+            border-radius: 50%;
+            animation: scrollDot 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        @keyframes scrollDot {
+            0%, 100% {
+                opacity: 1;
+                top: 10px;
+            }
+            50% {
+                opacity: 0.5;
+                top: 25px;
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 120px 50px;
+            background: var(--secondary-black);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--electric-blue), transparent);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, var(--electric-blue), var(--neon-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 20px;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--electric-blue);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--electric-blue);
+        }
+
+        .feature-card p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 120px 50px;
+            background: var(--primary-black);
+            position: relative;
+        }
+
+        .products::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-yellow), transparent);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+
+        .product-card {
+            background: var(--secondary-black);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--electric-blue);
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .product-image {
+            width: 120px;
+            height: 220px;
+            margin: 0 auto 25px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .product-image.classic {
+            background: linear-gradient(135deg, #1a1a1a, #333);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .product-image.zero {
+            background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+            box-shadow: 0 0 30px rgba(234, 255, 0, 0.3);
+        }
+
+        .product-image.energy {
+            background: linear-gradient(135deg, #0a0a20, #1a1a40);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+        }
+
+        .product-image.lime {
+            background: linear-gradient(135deg, #0a1a0a, #1a2a1a);
+            box-shadow: 0 0 30px rgba(100, 255, 100, 0.3);
+        }
+
+        .product-image::after {
+            font-size: 40px;
+        }
+
+        .product-card.classic .product-image::after { content: '⚡'; }
+        .product-card.zero .product-image::after { content: '⚡'; }
+        .product-card.energy .product-image::after { content: '⚡⚡'; }
+        .product-card.lime .product-image::after { content: '🍋⚡'; }
+
+        .product-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--text-white);
+        }
+
+        .product-card p {
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .product-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: var(--neon-yellow);
+        }
+
+        /* Ingredients Section */
+        .ingredients {
+            padding: 120px 50px;
+            background: var(--secondary-black);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ingredients::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--electric-blue), transparent);
+        }
+
+        .ingredients-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .ingredient-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .ingredient-item:hover {
+            border-color: var(--electric-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.15);
+        }
+
+        .ingredient-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .ingredient-item h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: var(--electric-blue);
+            margin-bottom: 5px;
+        }
+
+        .ingredient-item p {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .ingredients-note {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .ingredients-note p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 120px 50px;
+            background: var(--primary-black);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dark-blue), var(--secondary-black));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(234, 255, 0, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:nth-child(1) .gallery-image::before { content: '⚡🥤'; font-size: 80px; }
+        .gallery-item:nth-child(2) .gallery-image::before { content: '💧⚡'; }
+        .gallery-item:nth-child(3) .gallery-image::before { content: '🧊⚡'; }
+        .gallery-item:nth-child(4) .gallery-image::before { content: '🌟⚡'; }
+        .gallery-item:nth-child(5) .gallery-image::before { content: '⚡✨'; font-size: 80px; }
+
+        /* Footer */
+        footer {
+            padding: 60px 50px;
+            background: var(--secondary-black);
+            text-align: center;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--electric-blue), transparent);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--electric-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .social-icon.instagram::before { content: '📸'; }
+        .social-icon.tiktok::before { content: '🎵'; }
+        .social-icon.youtube::before { content: '▶️'; }
+
+        footer p {
+            color: var(--text-gray);
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 60px;
+                letter-spacing: 10px;
+            }
+
+            .hero-tagline {
+                font-size: 16px;
+                letter-spacing: 8px;
+            }
+
+            .can-image {
+                width: 150px;
+                height: 300px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .about, .products, .ingredients, .gallery {
+                padding: 80px 20px;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 1;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">VOLTIX</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#ingredients">Ingredients</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        
+        <!-- Lightning Effect -->
+        <div class="lightning" id="lightning">
+            <canvas class="lightning-canvas" id="lightningCanvas"></canvas>
+        </div>
+
+        <!-- Particles -->
+        <div class="particles" id="particles"></div>
+
+        <div class="hero-content">
+            <div class="hero-can">
+                <div class="can-glow"></div>
+                <div class="can-image">
+                    <div class="droplets">
+                        <div class="droplet"></div>
+                        <div class="droplet"></div>
+                        <div class="droplet"></div>
+                        <div class="droplet"></div>
+                    </div>
+                </div>
+            </div>
+            <h1>VOLTIX</h1>
+            <p class="hero-tagline">Unleash the Energy</p>
+            <a href="#products" class="cta-button"><span>Try Now</span></a>
+        </div>
+
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title"><span>About</span> VOLTIX</h2>
+        <div class="about-content">
+            <p>VOLTIX is a new generation energy drink designed to boost your focus, power, and performance. Perfect for gamers, creators, and active lifestyles.</p>
+        </div>
+        <div class="features">
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <h3>Energy Boost</h3>
+                <p>Premium caffeine for sustained energy release</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🧠</span>
+                <h3>Focus</h3>
+                <p>Enhanced with taurine for mental clarity</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💪</span>
+                <h3>Performance</h3>
+                <p>B Vitamins to support your active lifestyle</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <h2 class="section-title"><span>Our</span> Products</h2>
+        <div class="product-grid">
+            <div class="product-card classic">
+                <div class="product-image classic"></div>
+                <h3>VOLTIX Classic</h3>
+                <p>The original bold flavor that started it all</p>
+                <div class="product-price">$2.99</div>
+            </div>
+            <div class="product-card zero">
+                <div class="product-image zero"></div>
+                <h3>VOLTIX Zero</h3>
+                <p>All the energy, zero sugar</p>
+                <div class="product-price">$2.99</div>
+            </div>
+            <div class="product-card energy">
+                <div class="product-image energy"></div>
+                <h3>VOLTIX Energy+</h3>
+                <p>Double the boost for maximum performance</p>
+                <div class="product-price">$3.49</div>
+            </div>
+            <div class="product-card lime">
+                <div class="product-image lime"></div>
+                <h3>VOLTIX Lime</h3>
+                <p>Refreshing citrus twist</p>
+                <div class="product-price">$2.99</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredients Section -->
+    <section class="ingredients" id="ingredients">
+        <h2 class="section-title"><span>What's</span> Inside</h2>
+        <div class="ingredients-container">
+            <div class="ingredients-grid">
+                <div class="ingredient-item">
+                    <span class="ingredient-icon">💧</span>
+                    <h4>Carbonated Water</h4>
+                    <p>Base ingredient</p>
+                </div>
+                <div class="ingredient-item">
+                    <span class="ingredient-icon">☕</span>
+                    <h4>Caffeine</h4>
+                    <p>150mg per can</p>
+                </div>
+                <div class="ingredient-item">
+                    <span class="ingredient-icon">⚡</span>
+                    <h4>Taurine</h4>
+                    <p>1000mg per can</p>
+                </div>
+                <div class="ingredient-item">
+                    <span class="ingredient-icon">💊</span>
+                    <h4>Vitamin B6</h4>
+                    <p>2mg per can</p>
+                </div>
+                <div class="ingredient-item">
+                    <span class="ingredient-icon">🌟</span>
+                    <h4>Vitamin B12</h4>
+                    <p>6mcg per can</p>
+                </div>
+                <div class="ingredient-item">
+                    <span class="ingredient-icon">🍃</span>
+                    <h4>Natural Flavors</h4>
+                    <p>No artificial colors</p>
+                </div>
+            </div>
+            <div class="ingredients-note">
+                <p>⚠️ Not recommended for children, pregnant or nursing women, or persons sensitive to caffeine.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title"><span>Gallery</span></h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-image"></div>
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"></div>
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"></div>
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"></div>
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"></div>
+                <div class="gallery-overlay"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-icons">
+            <a href="#" class="social-icon instagram" title="Instagram"></a>
+            <a href="#" class="social-icon tiktok" title="TikTok"></a>
+            <a href="#" class="social-icon youtube" title="YouTube"></a>
+        </div>
+        <p>© 2026 VOLTIX. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Create particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                
+                if (Math.random() > 0.5) {
+                    particle.style.background = 'var(--neon-yellow)';
+                }
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Lightning Effect
+        function createLightning() {
+            const canvas = document.getElementById('lightningCanvas');
+            const ctx = canvas.getContext('2d');
+            const lightning = document.getElementById('lightning');
+            
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            function drawLightning() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Random lightning flash
+                if (Math.random() > 0.97) {
+                    lightning.classList.add('active');
+                    
+                    ctx.strokeStyle = 'rgba(0, 212, 255, 0.8)';
+                    ctx.lineWidth = 3;
+                    ctx.shadowColor = '#00d4ff';
+                    ctx.shadowBlur = 20;
+                    
+                    ctx.beginPath();
+                    const startX = Math.random() * canvas.width;
+                    let x = startX;
+                    let y = 0;
+                    
+                    ctx.moveTo(x, y);
+                    
+                    while (y < canvas.height * 0.6) {
+                        y += 20 + Math.random() * 30;
+                        x += (Math.random() - 0.5) * 100;
+                        ctx.lineTo(x, y);
+                    }
+                    
+                    ctx.stroke();
+                    
+                    // Secondary branch
+                    ctx.strokeStyle = 'rgba(234, 255, 0, 0.5)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(startX + 30, 0);
+                    
+                    let branchX = startX + 30;
+                    let branchY = 0;
+                    while (branchY < canvas.height * 0.3) {
+                        branchY += 15 + Math.random() * 20;
+                        branchX += (Math.random() - 0.5) * 60;
+                        ctx.lineTo(branchX, branchY);
+                    }
+                    ctx.stroke();
+                    
+                    setTimeout(() => {
+                        lightning.classList.remove('active');
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    }, 100);
+                }
+            }
+
+            setInterval(drawLightning, 50);
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .product-card, .ingredient-item, .gallery-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            createLightning();
+        });
+    </script>
+</body>
+</html>
